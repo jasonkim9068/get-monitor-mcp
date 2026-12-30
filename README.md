@@ -192,4 +192,4 @@ Versioning and changelogs are managed with [Changesets](https://changesets.dev).
 
 1. On any PR with a user-facing change, run `pnpm changeset` and follow the prompts to describe the change and pick a semver bump (patch/minor/major). Commit the generated file under `.changeset/`.
 2. When ready to release, run `pnpm version-packages` to consume all pending changesets, bump the version in `package.json`, and update `CHANGELOG.md`. Commit the result.
-3. Run `pnpm build`, then `npm publish`, then push a matching git tag (e.g. `vX.Y.Z`).
+3. Run `npm publish`, then push a matching git tag (e.g. `vX.Y.Z`). The `prepack` lifecycle builds the distributable for both `npm pack` and `npm publish`.
